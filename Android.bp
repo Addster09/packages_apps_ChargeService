@@ -1,0 +1,48 @@
+//
+// SPDX-License-Identifier: Apache-2.0
+//
+// Soong blueprint for building ChargeService inside a LineageOS / AOSP tree.
+//
+
+android_app {
+    name: "ChargeService",
+
+    srcs: ["app/src/main/java/**/*.kt"],
+    resource_dirs: ["app/src/main/res"],
+    manifest: "app/src/main/AndroidManifest.xml",
+
+    certificate: "platform",
+    platform_apis: true,
+    privileged: true,
+    system_ext_specific: true,
+
+    kotlincflags: [
+        "-Xjvm-default=all",
+    ],
+
+    static_libs: [
+        "androidx.activity_activity-compose",
+        "androidx.compose.animation_animation",
+        "androidx.compose.foundation_foundation",
+        "androidx.compose.material3_material3",
+        "androidx.compose.runtime_runtime",
+        "androidx.compose.ui_ui",
+        "kotlinx_coroutines_android",
+    ],
+
+    required: ["init.chargeservice.rc"],
+
+    optimize: {
+        enabled: true,
+        shrink_resources: true,
+        proguard_flags_files: ["app/proguard-rules.pro"],
+    },
+}
+
+prebuilt_etc {
+    name: "init.chargeservice.rc",
+    src: "init/init.chargeservice.rc",
+    sub_dir: "init",
+    system_ext_specific: true,
+    filename_from_src: true,
+}

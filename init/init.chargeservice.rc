@@ -1,0 +1,3 @@
+on property:dev.bootcomplete=1
+    chown system system /sys/class/xm_power/charger/charger_thermal/wired_chg_curr
+    chmod 0664 /sys/class/xm_power/charger/charger_thermal/wired_chg_curr

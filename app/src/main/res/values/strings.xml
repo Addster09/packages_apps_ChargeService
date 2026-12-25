@@ -1,0 +1,4 @@
+<resources>
+    <string name="app_name">Addster Charging Service</string>
+    <string name="bypass_tile_label">Bypass charging</string>
+</resources>
