@@ -29,7 +29,7 @@ class MainActivity : ComponentActivity() {
             navigationBarStyle = SystemBarStyle.dark(android.graphics.Color.TRANSPARENT),
         )
 
-        val prefs = getSharedPreferences("charge_service", Context.MODE_PRIVATE)
+        val prefs = getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
         val savedSpeed = runCatching {
             ChargingSpeed.valueOf(prefs.getString(KEY_SPEED, ChargingSpeed.FAST.name) ?: ChargingSpeed.FAST.name)
         }.getOrDefault(ChargingSpeed.FAST)
@@ -133,7 +133,8 @@ class MainActivity : ComponentActivity() {
         }
     }
 
-    private companion object {
+    internal companion object {
+        const val PREFS_NAME = "charge_service"
         const val KEY_SPEED = "selected_speed"
         const val KEY_CUSTOM_ENABLED = "custom_enabled"
         const val KEY_CUSTOM_AMPS = "custom_amps"
