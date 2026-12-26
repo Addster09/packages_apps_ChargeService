@@ -1,8 +1,7 @@
 app_domain(chargeservice_app)
 typeattribute chargeservice_app mlstrustedsubject;
 
-allow chargeservice_app activity_service:service_manager find;
-allow chargeservice_app activity_task_service:service_manager find;
+allow chargeservice_app app_api_service:service_manager find;
 
 allow chargeservice_app system_app_data_file:dir create_dir_perms;
 allow chargeservice_app system_app_data_file:file create_file_perms;
