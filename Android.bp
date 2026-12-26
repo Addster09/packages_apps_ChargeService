@@ -1,7 +1,7 @@
 //
-// SPDX-License-Identifier: Apache-2.0
+// Copyright (C) 2026 Addster09
 //
-// Soong blueprint for building ChargeService inside a LineageOS / AOSP tree.
+// SPDX-License-Identifier: Apache-2.0
 //
 
 android_app {
